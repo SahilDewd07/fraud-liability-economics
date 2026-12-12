@@ -11,7 +11,7 @@
 
 ### Week 1 – Data and literature
 - [x] Day 1: Load data, merge transaction + identity, first look (`01_data_loading.ipynb`)
-- [ ] Day 2: Explore missing values, amounts, card types, first charts
+- [x] Day 2: Explore missing values, amounts, card types, first charts
 - [ ] Day 3: Extra exploration (optional SQL practice)
 - [ ] Day 4: Time-based train / validation / test split
 - [ ] Day 5: Cost framework assumptions + literature notes
