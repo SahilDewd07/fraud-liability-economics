@@ -51,3 +51,14 @@ https://www.kaggle.com/c/ieee-fraud-detection
 
 ## Tools
 Python, pandas, NumPy, scikit-learn, LightGBM, SHAP, Kaggle Notebooks
+
+## Day 2 findings – Exploration
+- **Missing data:** only 22 of 436 columns are fully filled; 214 columns are more than 50% missing (mostly identity and V columns).
+- **Amounts are highly skewed:** median $68.77, mean $135.03, max $31,937. Fraud amounts are more spread out than genuine ones, with more very small and more medium-to-large payments.
+- **Count vs money:** payments under $25 have the highest fraud rate (6.2%) but cause only 1.6% of fraud dollars, likely "card testing" with small amounts. Payments of $200–1,000 are 14.7% of transactions but cause 53% of fraud dollars.
+- **Time of day:** fraud rate peaks at 10.6% (hour 7 on the dataset clock) during the lowest-volume hours, likely night-time, vs 2.3% at the daytime low.
+- **Stable over time:** average fraud rate is ~3.5% in all three planned periods (days 1–120, 121–150, 151–182), though the 7-day average moves between ~1.8% and ~5.1%.
+- **Cards:** credit cards show 6.7% fraud vs 2.4% for debit.
+- **Device and product:** mobile 10.2% vs desktop 6.5%; product C has 11.7% fraud vs 2.0% for product W.
+- **Email:** gmail.com accounts for 48% of all frauds due to its size (rate 4.4%); outlook.com (9.5%) and mail.com (19.0%) are riskier per transaction. When a recipient email is present (23% of rows), fraud is ~8.2% vs 2.1% when missing.
+- **Pattern to check next:** transactions with extra information (identity, device, recipient email) show 3–5× higher fraud rates, possibly because these fields are recorded mostly for riskier product types.
