@@ -13,7 +13,7 @@
 - [x] Day 1: Load data, merge transaction + identity, first look (`01_data_loading.ipynb`)
 - [x] Day 2: Explore missing values, amounts, card types, first charts
 - [ ] Day 3: Extra exploration (optional SQL practice)
-- [ ] Day 4: Time-based train / validation / test split
+- [x] Day 4: Time-based train / validation / test split
 - [ ] Day 5: Cost framework assumptions + literature notes
 
 ### Week 2 – Fraud model
@@ -62,3 +62,8 @@ Python, pandas, NumPy, scikit-learn, LightGBM, SHAP, Kaggle Notebooks
 - **Device and product:** mobile 10.2% vs desktop 6.5%; product C has 11.7% fraud vs 2.0% for product W.
 - **Email:** gmail.com accounts for 48% of all frauds due to its size (rate 4.4%); outlook.com (9.5%) and mail.com (19.0%) are riskier per transaction. When a recipient email is present (23% of rows), fraud is ~8.2% vs 2.1% when missing.
 - **Pattern to check next:** transactions with extra information (identity, device, recipient email) show 3–5× higher fraud rates, possibly because these fields are recorded mostly for riskier product types.
+
+
+## Day 4 findings
+- **Confounding check:** identity data depends almost entirely on product type. Product W (74% of transactions, 2.0% fraud) never has identity data; H, R, S have it 99.6% of the time. So the higher fraud rate "with identity" is mostly a product-type effect. Within product C a gap remains (12.3% vs 5.8%).
+- **Time-based split:** days 1–120 train, 121–150 validation, 151–182 test; fraud rate ~3.5% in each (3.52% / 3.41% / 3.48%). The test set stays untouched until the final evaluation.
